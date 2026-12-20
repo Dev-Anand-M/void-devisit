@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VOID — Gravity Sandbox by Devisit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Hold to grow a world. Throw it into orbit. Wind time back. An interactive gravity sandbox by Devisit.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="space" tabindex="0" aria-label="Interactive gravity simulation. Use the objects list to select bodies, or press H for controls."></canvas>
+<div class="interface">
+<header>
+<h1 aria-label="VOID"><svg viewBox="0 0 133 36" aria-hidden="true" fill="currentColor"><path d="M0 2H10L18 25 26 2H36L23 35H12Z"/><circle cx="51.5" cy="18.5" r="13" fill="none" stroke="currentColor" stroke-width="8.6"/><path d="M73 2H82V35H73ZM87 2H101C124 2 124 35 101 35H87ZM96 10V27H101C112 27 112 10 101 10Z" fill-rule="evenodd"/><image href="mark.svg" x="116" y="0" width="17" height="17"/></svg></h1>
+<i></i>
+<button id="scene" class="label" aria-expanded="false"><span id="sceneName">Solar System</span><b data-i="down"></b></button>
+<div class="gap"></div>
+<button data-i="wave" id="sound" title="Ambient sound" aria-pressed="false"></button>
+<button data-i="help" data-sheet="help" title="Field guide (H)"></button>
+<button data-i="sliders" data-sheet="settings" title="Display settings"></button>
+<i class="compact"></i>
+<button data-sheet="library" data-i="folder" title="Load universe"></button>
+<button data-sheet="save" id="save" class="label" title="Save universe (S)"><b data-i="save"></b><span>Save</span></button>
+</header>
+<section id="presets" hidden><div class="eyebrow">Choose a universe</div><div id="choices"></div></section>
+<nav aria-label="Tools">
+<button data-i="pointer" data-tool="select" class="on" title="Select & throw (V)"></button>
+<button data-i="hand" data-tool="pan" title="Pan (P)"></button>
+<button data-i="orbit" data-tool="rotate" title="Rotate view (R)"></button>
+<hr>
+<button data-i="burst" data-tool="blast" title="Detonate (X)"></button>
+<button data-i="list" data-sheet="objects" title="Objects list (L)"></button>
+<hr>
+<button data-i="eye" id="observer" title="Observer mode (O)"></button>
+</nav>
+<button id="create"><b data-i="plus"></b> Create body <kbd>C</kbd></button>
+<div id="transport">
+<div id="clock">
+<button data-i="reset" id="reset" title="Restart scene"></button>
+<button data-i="back" id="back" title="Hold to rewind (Z)"></button>
+<button data-i="pause" id="play" title="Pause (Space)"></button>
+<button data-i="fast" id="fast" title="Fast forward"></button>
+<i></i>
+<button id="dial" title="Change time speed" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 40 40" id="gauge"></svg><span id="rate">1×</span><b data-i="up"></b></button>
+</div>
+<div id="elapsed"></div>
+</div>
+<div id="zoom">
+<button data-i="minus" id="out" title="Zoom out (−)"></button>
+<button id="magnification" title="Reset zoom">100%</button>
+<button data-i="plus" id="in" title="Zoom in (+)"></button>
+<i></i><button data-i="focus" id="home" title="Recenter view (F)"></button>
+</div>
+<div id="timeMenu" hidden><div class="eyebrow">Chronos · Days / sec</div><svg id="knob" viewBox="0 0 200 200" role="slider" aria-label="Speed in days per second" aria-valuemin="0.1" aria-valuemax="32" tabindex="0"></svg><small>Turn the dial to change time</small></div>
+<section id="wheel" hidden><div id="spokes"></div><button id="wheelClose" data-i="close" title="Close"></button></section>
+<div id="hint" hidden></div>
+<aside id="sheet" hidden aria-label="Inspector">
+<div class="sheetbar"><span class="eyebrow" id="topic"></span><button data-i="close" title="Close panel" id="close"></button></div>
+<div id="content"></div>
+</aside>
+<div id="tip" role="tooltip" hidden></div>
+</div>
+<button id="reveal" hidden data-i="eye" title="Exit observer (O)"></button>
+<div id="toast" role="status" hidden></div>
+<noscript>VOID needs JavaScript to simulate gravity.</noscript>
+<script src="physics.js"></script>
+<script src="sky.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
